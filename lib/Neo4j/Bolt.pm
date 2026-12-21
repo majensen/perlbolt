@@ -31,7 +31,7 @@ sub connect {
 sub connect_tls {
   my $self = shift;
   my ($url, $tls) = @_;
-  unless ($tls && (ref($tls) == 'HASH')) {
+  unless ($tls && (ref($tls) eq 'HASH')) {
     die "Arg 1 should URL and Arg 2 a hashref with keys 'ca_dir','ca_file','pk_file','pk_pass'"
   }
   my %default_ca = ();
@@ -45,7 +45,7 @@ sub connect_tls {
   } unless %default_ca;
   return $self->connect_(
     $url,
-    $tls->{timeout},
+    $tls->{timeout} // 0,
     1,  # encrypt
     $tls->{ca_dir}  // $default_ca{SSL_ca_path} // "",
     $tls->{ca_file} // $default_ca{SSL_ca_file} // "",
@@ -95,7 +95,7 @@ library version is detected.
 
 =head2 Return Types
 
-L<Neo4j::Bolt::ResultStream> returns rows resulting from queries made 
+L<Neo4j::Bolt::ResultStream> returns rows resulting from queries made
 via a L<Neo4j::Bolt::Cxn>. These rows are simple arrays of scalars and/or
 references. These represent Neo4j types according to the following:
 
@@ -142,7 +142,7 @@ L<Paths|Neo4j::Bolt::Path> are represented in the following formats:
 
 For further details, see the individual modules:
 
-=over 
+=over
 
 =item * L<Neo4j::Bolt::Bytes>
 
@@ -162,7 +162,7 @@ For further details, see the individual modules:
 
 =head1 METHODS
 
-=over 
+=over
 
 =item connect($url), connect_tls($url,$tls_hash)
 
